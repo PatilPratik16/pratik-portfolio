@@ -269,3 +269,25 @@ export const navLinks = [
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
+
+/**
+ * GitHub activity section. Everything is fetched live from GitHub's public API in the visitor's
+ * browser (no token, no server). Set `enabled: false` to remove the section entirely.
+ */
+export const github = {
+  enabled: true,
+  username: "PatilPratik16",
+  /** Repos never shown in the repo list or commit feed (e.g. the profile README repo). */
+  excludeRepos: ["PatilPratik16"],
+  /** How many recently pushed repos to show, and to read commits from. */
+  repoCount: 4,
+  commitSourceRepos: 3,
+  commitCount: 6,
+  heatmap: {
+    enabled: true,
+    /** The heatmap stays hidden until your last-year total reaches this. A near-empty grid hurts more than it helps. */
+    minContributions: 40,
+  },
+  /** Cache API responses in localStorage so repeat visits don't spend GitHub's 60 requests/hour limit. */
+  cacheMinutes: 60,
+};

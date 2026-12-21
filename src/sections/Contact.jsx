@@ -105,7 +105,7 @@ export default function Contact() {
           <div className="relative">
             <SectionHeading
               dark
-              index="06"
+              index="07"
               eyebrow="Contact"
               title={
                 <>
