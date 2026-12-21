@@ -1,0 +1,271 @@
+/**
+ * Single source of truth for all portfolio content.
+ * Update this file (not the components) whenever your resume changes.
+ */
+
+export const SITE_URL = "https://pratikpatil.netlify.app"; // TODO: replace with your real deployed domain
+
+export const profile = {
+  name: "Pratik Patil",
+  firstName: "Pratik",
+  role: "Frontend Developer",
+  roles: [
+    "Frontend Developer",
+    "Next.js + Headless CMS Builder",
+    "GSAP & Motion Enthusiast",
+    "MERN Stack Developer",
+  ],
+  location: "Surat, Gujarat, India",
+  email: "pratikpatil886652@gmail.com",
+  resume: "/resume.pdf",
+  photo: null, // optional: path to a portrait, e.g. "/me.jpg" (shown as a polaroid in the hero)
+  availability: {
+    open: true,
+    label: "Open to new opportunities",
+  },
+  headline:
+    "I build fast, animated and content-driven websites for international clients using Next.js, React and headless CMS.",
+  summary: [
+    "I'm a Frontend Developer at Ciphernutz IT Services, shipping production websites for clients in the USA and Norway. My day-to-day is Next.js, React, Tailwind CSS and headless CMS platforms like Butter CMS and Sanity, turning designs into pages that content teams can actually manage.",
+    "I care about the details that make an interface feel alive: scroll-driven storytelling with GSAP, micro-interactions with Framer Motion, and responsive layouts that hold up on every screen.",
+    "Before frontend became my full-time focus, I built REST APIs with Node.js, Express and MongoDB, so I'm comfortable on both sides of the stack and with the conversations that happen between them.",
+  ],
+  socials: {
+    github: "https://github.com/PatilPratik16",
+    linkedin: "https://www.linkedin.com/in/pratik-patil-187413223/",
+  },
+};
+
+export const stats = [
+  { value: 2, suffix: "", label: "International client platforms" },
+  { value: 2, suffix: "", label: "Countries served (USA, Norway)" },
+  { value: 4, suffix: "", label: "Industry roles since 2024" },
+  { value: 12, suffix: "+", label: "Months at Ciphernutz" },
+];
+
+export const experience = [
+  {
+    company: "Ciphernutz IT Services",
+    role: "Associate Software Developer",
+    period: "Jun 2026 – Present",
+    location: "Surat, Gujarat",
+    current: true,
+    points: [
+      "Develop frontends for international client projects with Next.js, React, Butter CMS and Sanity CMS.",
+      "Rebuilt the UI for InShape (inshape.com), a USA-based gym platform, and integrated Butter CMS so site content is manageable and consistent.",
+      "Built the frontend for Improve Job Portal (Norway), including improveperformance.ai, with Sanity-driven icons, images and copy across the site.",
+      "Continuing development on the IPTS section of improveperformance.ai.",
+    ],
+    stack: ["Next.js", "React", "Butter CMS", "Sanity CMS"],
+  },
+  {
+    company: "Ciphernutz IT Services",
+    role: "Frontend Developer Intern",
+    period: "Dec 2025 – May 2026",
+    location: "Surat, Gujarat",
+    points: [
+      "Built responsive, animated UI components with React, Tailwind CSS and GSAP.",
+      "Promoted to Associate Software Developer in June 2026.",
+    ],
+    stack: ["React", "Tailwind CSS", "GSAP"],
+  },
+  {
+    company: "Vetron IT Services",
+    role: "MERN Stack Developer Intern",
+    period: "Jan 2025 – Apr 2025",
+    location: "Surat, Gujarat",
+    points: [
+      "Developed backend REST APIs using Node.js, Express.js and MongoDB.",
+      "Tested and validated endpoints with Postman and Thunder Client.",
+    ],
+    stack: ["Node.js", "Express.js", "MongoDB", "Postman"],
+  },
+  {
+    company: "InfoLabz IT Services",
+    role: "ReactJS Developer Intern",
+    period: "Jun 2024 – Jul 2024",
+    location: "Ahmedabad, Gujarat",
+    points: [
+      "Built responsive, component-based web pages using React.",
+      "Built an API-driven React application and strengthened ES6+ fundamentals.",
+    ],
+    stack: ["React", "JavaScript", "REST APIs"],
+  },
+];
+
+/**
+ * Client work. Shown as large "Featured work" cards and as case-study pages at /work/:slug.
+ * Add real screenshots to /public/work/ and set `image`. Add measurable `results` when you have them
+ * (e.g. Lighthouse scores, load time before/after, number of CMS-managed pages).
+ */
+export const clientWork = [
+  {
+    slug: "inshape",
+    name: "InShape",
+    client: "USA-based gym & fitness platform",
+    country: "USA",
+    year: "2026",
+    url: "https://inshape.com",
+    image: null,
+    accent: "bg-lime",
+    role: "Frontend Developer: UI rebuild & CMS integration",
+    summary:
+      "Rebuilt the UI of a US fitness brand's website and moved its content onto Butter CMS so the marketing team can update pages without a developer.",
+    challenge:
+      "The existing site's content was hard-coded and inconsistent across pages, so every copy or image change needed a developer.",
+    approach: [
+      "Rebuilt the interface as reusable React components in Next.js.",
+      "Modelled page content in Butter CMS and wired components to it, so text, images and sections come from the CMS.",
+      "Kept content structure consistent across pages so the brand reads the same everywhere.",
+    ],
+    results: [],
+    stack: ["Next.js", "React", "Butter CMS"],
+  },
+  {
+    slug: "improve-performance",
+    name: "Improve Performance",
+    client: "Norway-based job & performance platform",
+    country: "Norway",
+    year: "2026",
+    url: "https://improveperformance.ai",
+    image: null,
+    accent: "bg-pink",
+    role: "Frontend Developer: Job Portal & performance site",
+    summary:
+      "Built the frontend for the Improve Job Portal and its performance site improveperformance.ai, with icons, images and copy driven entirely by Sanity CMS.",
+    challenge:
+      "The client needed a multi-section marketing and product site where non-technical staff could manage every icon, image and line of copy.",
+    approach: [
+      "Built the site frontend in Next.js and React with a component-per-section architecture.",
+      "Connected all icons, images and text content to Sanity CMS schemas.",
+      "Actively developing the IPTS section of the platform.",
+    ],
+    results: [],
+    stack: ["Next.js", "React", "Sanity CMS"],
+    status: "Ongoing",
+  },
+];
+
+export const projectFilters = ["All", "Animation", "Hackathon", "Web App"];
+
+export const projects = [
+  {
+    name: "GTA VI Teaser Webpage",
+    description:
+      "A fan-made, high-fidelity recreation of the GTA VI teaser page with motion graphics and scroll-based transitions. Personal learning project, not affiliated with Rockstar Games.",
+    image: "/projects/gta.webp",
+    live: "https://statuesque-gecko-974e85.netlify.app/",
+    repo: null,
+    tags: ["React", "GSAP", "Framer Motion", "Tailwind CSS"],
+    category: "Animation",
+    featured: true,
+  },
+  {
+    name: "Burger King Reimagined",
+    description:
+      "Hackathon round 2: led frontend development on a redesign with interactive GSAP animations and an engaging offers UI.",
+    image: "/projects/bgking.webp",
+    live: "https://round-2-burger-king-teamsangathan.netlify.app/",
+    repo: null,
+    tags: ["HTML", "Tailwind CSS", "JavaScript", "GSAP"],
+    category: "Hackathon",
+    featured: true,
+  },
+  {
+    name: "Parle-G Reimagined",
+    description:
+      "Hackathon round 1 qualifier: a modern, animated redesign of an iconic biscuit brand's website.",
+    image: "/projects/parle.webp",
+    live: "https://parle-reimagined-team-sangathan.netlify.app/",
+    repo: null,
+    tags: ["HTML", "CSS", "JavaScript", "GSAP"],
+    category: "Hackathon",
+    featured: true,
+  },
+  {
+    name: "Weather Application",
+    description:
+      "API-driven React weather app built during my InfoLabz internship.",
+    image: "/projects/weather.webp",
+    live: "https://weather-app-by-pratik-internship.netlify.app/",
+    repo: null,
+    tags: ["React", "REST API"],
+    category: "Web App",
+  },
+  {
+    name: "Password Generator",
+    description:
+      "A random password generator for creating strong, hard-to-guess passwords.",
+    image: "/projects/password.webp",
+    live: "https://password-generator-1604.netlify.app/",
+    repo: null,
+    tags: ["React", "JavaScript"],
+    category: "Web App",
+  },
+  {
+    name: "Tribute Website",
+    description: "A responsive, content-focused tribute page with clean typography.",
+    image: "/projects/tribute.webp",
+    live: "https://tribute-website-internship.netlify.app/",
+    repo: null,
+    tags: ["HTML", "CSS"],
+    category: "Web App",
+  },
+  {
+    name: "Todo List",
+    description: "A simple task manager for adding and tracking daily to-dos.",
+    image: "/projects/todo.webp",
+    live: "https://todo-list-project-by-pratikpatil.netlify.app/",
+    repo: null,
+    tags: ["JavaScript", "DOM"],
+    category: "Web App",
+  },
+  {
+    name: "Color Flipper",
+    description: "A playful background color generator, and one of my first JavaScript projects.",
+    image: "/projects/back.webp",
+    live: "https://color-flipper-project-by-pratikpatil.netlify.app/",
+    repo: null,
+    tags: ["JavaScript"],
+    category: "Web App",
+  },
+];
+
+/** `icon` keys map to icons in src/components/ui/TechIcon.jsx */
+export const skills = [
+  {
+    group: "Frontend",
+    items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Framer Motion"],
+  },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "C"] },
+  { group: "CMS & Content", items: ["Butter CMS", "Sanity CMS"] },
+  { group: "Backend & Data", items: ["Node.js", "Express.js", "MongoDB"] },
+  {
+    group: "AI-Assisted Dev",
+    items: ["Claude Code", "Cursor", "Anthropic Claude", "VS Code", "WebStorm"],
+  },
+  { group: "Tooling", items: ["Git", "GitHub", "Postman", "Thunder Client"] },
+];
+
+export const education = {
+  school: "SN Patel Institute of Technology and Research Center",
+  degree: "Bachelor of Engineering, Computer Science Engineering",
+  period: "2021 – 2025",
+  score: "CGPA 7.84",
+};
+
+export const certifications = [
+  { name: "ChatGPT for Coders", issuer: "Great Learning" },
+  { name: "Introduction to Generative AI", issuer: "Google Cloud" },
+  { name: "MongoDB Skills: CRUD Operations", issuer: "MongoDB" },
+  { name: "Applied Cloud Computing", issuer: "Edunet Foundation" },
+];
+
+export const navLinks = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];

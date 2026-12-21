@@ -1,0 +1,40 @@
+import { lazy, Suspense } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import Starfield from "./components/layout/Starfield";
+import CursorGlow from "./components/layout/CursorGlow";
+import ScrollProgress from "./components/layout/ScrollProgress";
+import { ToastProvider } from "./components/ui/Toast";
+import Home from "./pages/Home";
+
+const CaseStudy = lazy(() => import("./pages/CaseStudy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <Starfield />
+      <CursorGlow />
+      <ScrollProgress />
+      <Navbar />
+
+      <main id="main" className="relative">
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/work/:slug" element={<CaseStudy />} />
+            {/* Old multi-page URLs redirect to the matching section */}
+            <Route path="/about" element={<Navigate to="/#about" replace />} />
+            <Route path="/project" element={<Navigate to="/#projects" replace />} />
+            <Route path="/experience" element={<Navigate to="/#experience" replace />} />
+            <Route path="/hire" element={<Navigate to="/#contact" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
+
+      <Footer />
+    </ToastProvider>
+  );
+}
