@@ -279,15 +279,26 @@ export const github = {
   username: "PatilPratik16",
   /** Repos never shown in the repo list or commit feed (e.g. the profile README repo). */
   excludeRepos: ["PatilPratik16"],
-  /** How many recently pushed repos to show, and to read commits from. */
+  /** How many recently pushed repos to show in the "Recently pushed" cards. */
   repoCount: 4,
+  /**
+   * Repos to read commits from. Leave empty to use your `commitSourceRepos` most recently pushed repos.
+   * Fill it to always show specific repos, in this order: "repo-name" for yours, "owner/repo" for any
+   * public repo (e.g. an org project you contribute to). Example: ["pratik-portfolio", "DSA-Sher"]
+   */
+  commitRepos: [],
   commitSourceRepos: 3,
+  /** Commits fetched per repo (shown in that repo's tab), and how many the "All" tab shows. */
+  commitsPerRepo: 5,
   commitCount: 6,
   heatmap: {
     enabled: true,
     /** The heatmap stays hidden until your last-year total reaches this. A near-empty grid hurts more than it helps. */
     minContributions: 40,
   },
-  /** Cache API responses in localStorage so repeat visits don't spend GitHub's 60 requests/hour limit. */
-  cacheMinutes: 60,
+  /**
+   * Data older than this is re-checked in the background (also when the tab regains focus).
+   * Unchanged data costs nothing: GitHub answers with 304, which doesn't count against the 60/hour limit.
+   */
+  refreshMinutes: 3,
 };

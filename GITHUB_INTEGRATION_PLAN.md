@@ -2,7 +2,7 @@
 
 Adds a live **"06 / Open source · Live from GitHub"** section to the portfolio: stats stickers, a contribution heatmap, a latest-commits feed and recently pushed repos. Everything is fetched in the visitor's browser from public APIs, so it needs **no token, no server and no new npm package**.
 
-**Status:** implemented on branch `feature/github-activity` (committed locally, not pushed).
+**Status:** Phases 0–5 merged to `main`. Phase 6 (bug fix) is on branch `fix/github-commits-repo-wise`.
 
 ---
 
@@ -12,7 +12,7 @@ Adds a live **"06 / Open source · Live from GitHub"** section to the portfolio:
 |---|---|
 | `api.github.com` and `github-contributions-api.jogruber.de` both send `Access-Control-Allow-Origin: *` | Can be called straight from the browser |
 | GitHub's **events API no longer includes commit messages** (`PushEvent.payload` has only `head`/`before`) | Commits come from `/repos/{owner}/{repo}/commits?author=…` for the most recently pushed repos instead |
-| Unauthenticated limit: **60 requests/hour per visitor IP** | One full load = 5 GitHub calls + 1 heatmap call; cached in `localStorage` for 60 min |
+| Unauthenticated limit: **60 requests/hour per visitor IP** | One full load = 5 GitHub calls + 1 heatmap call. Stale-while-revalidate cache (see Phase 6); ETag revalidation means unchanged data returns 304, which doesn't count |
 | Last-year contributions for `PatilPratik16`: **8** | The heatmap **hides itself** below `github.heatmap.minContributions` (40) and appears automatically once activity grows |
 | Client work (Ciphernutz) is in private repos | It can't be listed. Enabling *"Include private contributions on my profile"* in GitHub makes it **count** in the heatmap without exposing repo names |
 
@@ -212,6 +212,41 @@ PHASE 5 — Verify and commit (no push)
 ```
 
 ---
+
+## Phase 6: Fresh commits, repo-wise tabs & tests (bug fix)
+**Reported bug:** "I made two commits in one repo and they don't appear."
+**Root causes found:**
+1. Commits were de-duplicated by their **7-character short SHA**, so two different commits sharing a prefix collapsed into one.
+2. The **60-minute cache** kept showing the old result after a push.
+3. Only the 3 most recently pushed repos were read, with no way to pin a repo.
+4. `?author=` filtering dropped commits made with an email not linked to the GitHub account.
+
+**Fix (branch `fix/github-commits-repo-wise`):** dedupe by full SHA; stale-while-revalidate cache (`refreshMinutes: 3`, re-check on tab focus, manual Refresh with 15s cooldown, `cache: "no-cache"` for ETag/304 revalidation, last good data kept on failure, old `gh:v1` cache removed); `commitRepos` to pin repos (`"name"` or `"owner/name"`); `commitsPerRepo`; ownership check that keeps unlinked-email commits but drops other people's; repo tabs ("All" + one per repo, with a link to that repo's full history); 21 automated tests (`npm test`, Node's built-in runner, mocked fetch/localStorage).
+
+```text
+[paste shared guardrails]
+
+PHASE 6 — Fresh, repo-wise commit feed
+Allowed edits: src/lib/github.js, src/hooks/useGitHub.js, src/components/github/CommitList.jsx,
+src/sections/GitHubActivity.jsx (refresh control + limit prop only), the `github` export in src/data/portfolio.js,
+package.json "test" script, new src/lib/github.test.js.
+1. Normalised commits carry `id` (full SHA); dedupe and React keys use it. `sha` (7 chars) is display-only.
+2. Data layer: readCachedGitHubData(username) (ignore >7 days or corrupt), fetchGitHubData(config, signal, previous)
+   always hits the network with fetch(..., { cache: "no-cache" }), fills failed fields from `previous`, caches only when
+   profile AND repos succeeded. Cache key `gh:v2:{username lowercased}`; delete `gh:v1:{username}`.
+3. Commit sources: config.commitRepos (["name" | "owner/name"]) if non-empty, else top `commitSourceRepos` pushed repos.
+   Fetch `/commits?per_page={commitsPerRepo*2}` without ?author, keep commits where author/committer login matches
+   (case-insensitive) or author is null, cap at commitsPerRepo (clamped 1..30). Merge + sort newest first (no global cap).
+4. Hook: paint cache instantly, revalidate when older than refreshMinutes, on visibilitychange/focus, and via refresh()
+   (15s cooldown, one batch in flight). On failure keep current data. Expose { status, data, updatedAt, refreshing, refresh }.
+5. CommitList({ commits, limit }): tabs "All {n}" + one per repo ordered by latest commit (only when >1 repo);
+   All = newest `limit`; repo tab = all that repo's commits + "All commits in {repo}" link to /{owner}/{repo}/commits.
+6. Tests with node:test covering: same-repo multiple commits, short-SHA collision, stale vs fresh cache, auto vs pinned
+   repos, owner/name repos, forks/archived/excluded, other authors vs unlinked email, per-repo cap & clamp, empty repo 409,
+   rate limit 403 keeps previous data, total failure, 404 user, aborted signal, corrupt cache, blocked localStorage,
+   multi-line/empty messages, timeAgo edge cases. `npm test`, lint and build must pass.
+7. Browser-check with CDP Fetch interception (mocked responses) so verification doesn't burn the 60/hour quota.
+```
 
 ## After merging (optional follow-ups)
 - **Turn on private contributions** in GitHub so the heatmap reflects your Ciphernutz work, or lower `minContributions`.

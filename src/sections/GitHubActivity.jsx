@@ -1,4 +1,4 @@
-import { TbArrowUpRight, TbBrandGithub, TbCode, TbFolders, TbUsers } from "react-icons/tb";
+import { TbArrowUpRight, TbBrandGithub, TbCode, TbFolders, TbRefresh, TbUsers } from "react-icons/tb";
 import SectionHeading from "../components/ui/SectionHeading";
 import Reveal from "../components/ui/Reveal";
 import ContributionHeatmap from "../components/github/ContributionHeatmap";
@@ -6,6 +6,7 @@ import CommitList from "../components/github/CommitList";
 import RepoGrid from "../components/github/RepoGrid";
 import useGitHub from "../hooks/useGitHub";
 import { github } from "../data/portfolio";
+import { timeAgo } from "../lib/github";
 
 const profileUrl = `https://github.com/${github.username}`;
 
@@ -48,7 +49,7 @@ function Fallback() {
 }
 
 export default function GitHubActivity() {
-  const { ref, status, data } = useGitHub(github);
+  const { ref, status, data, updatedAt, refreshing, refresh } = useGitHub(github);
 
   if (!github.enabled) return null;
 
@@ -105,9 +106,21 @@ export default function GitHubActivity() {
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
                 <Reveal className="min-w-0">
                   <div className="card h-full p-5 sm:p-6">
-                    <h3 className="sticker mb-5 bg-yellow">Latest commits</h3>
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                      <h3 className="sticker bg-yellow">Latest commits</h3>
+                      <button
+                        type="button"
+                        onClick={refresh}
+                        disabled={refreshing}
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-muted hover:text-ink disabled:cursor-wait"
+                        aria-label="Refresh GitHub activity"
+                      >
+                        <TbRefresh aria-hidden="true" className={refreshing ? "animate-spin" : ""} />
+                        {refreshing ? "Updating…" : updatedAt ? `Updated ${timeAgo(new Date(updatedAt).toISOString())}` : "Refresh"}
+                      </button>
+                    </div>
                     {data.commits?.length ? (
-                      <CommitList commits={data.commits} />
+                      <CommitList commits={data.commits} limit={github.commitCount} />
                     ) : (
                       <p className="text-sm text-ink-soft">No recent public commits to show.</p>
                     )}
