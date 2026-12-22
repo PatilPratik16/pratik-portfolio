@@ -16,7 +16,7 @@ function FollowButton({ className = "" }) {
       href={profileUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`press inline-flex items-center gap-2 rounded-lg border-[2.5px] border-ink bg-ink px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-white shadow-brutal ${className}`}
+      className={`press inline-flex items-center gap-2 rounded-lg border-[2.5px] border-ink bg-inverse px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wide text-on-inverse shadow-brutal ${className}`}
     >
       <TbBrandGithub aria-hidden="true" className="text-base" /> Follow on GitHub
       <TbArrowUpRight aria-hidden="true" />
@@ -70,7 +70,7 @@ export default function GitHubActivity() {
     <section id="github" ref={ref} className="pb-24 sm:pb-32">
       <div className="container-x">
         <SectionHeading
-          index="06"
+          index="05"
           eyebrow="Open source"
           title="Live from GitHub."
           description="What I've been pushing lately, pulled straight from GitHub's API. Client work lives in private repos, so this shows my personal projects."

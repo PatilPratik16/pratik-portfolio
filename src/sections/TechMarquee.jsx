@@ -19,7 +19,7 @@ export default function TechMarquee() {
   const row = [...items, ...items];
   return (
     <div aria-hidden="true" className="relative overflow-hidden py-6">
-      <div className="-mx-[3%] -rotate-1 border-y-[2.5px] border-ink bg-ink py-4">
+      <div className="-mx-[3%] -rotate-1 border-y-[2.5px] border-ink bg-night py-4">
         <div className="flex w-max animate-marquee items-center gap-8 hover:[animation-play-state:paused]">
           {row.map((t, i) => (
             <span key={i} className="flex items-center gap-8">

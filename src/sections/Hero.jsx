@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { TbArrowDown, TbArrowUpRight, TbCopy, TbDownload, TbMapPin } from "react-icons/tb";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import { profile, stats } from "../data/portfolio";
@@ -15,31 +15,6 @@ function HandArrow({ className = "", d }) {
     <svg aria-hidden="true" viewBox="0 0 60 40" fill="none" className={`pointer-events-none absolute ${className}`}>
       <path d={d} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-function RoleRotator() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const id = setInterval(() => setI((n) => (n + 1) % profile.roles.length), 2600);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <span className="relative inline-flex h-[1.3em] overflow-hidden align-bottom">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={profile.roles[i]}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="text-gradient whitespace-nowrap"
-        >
-          {profile.roles[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
   );
 }
 
@@ -110,10 +85,6 @@ export default function Hero() {
             <HandArrow className="-bottom-8 right-[8.5rem] h-7 w-12 text-ink" d="M58 34C42 34 26 26 16 8M16 8l-1 11M16 8l10 5" />
           </div>
         </div>
-
-        <p className="hero-fade mt-2 font-display text-base font-extrabold uppercase tracking-tight text-ink sm:text-2xl lg:text-4xl">
-          <RoleRotator />
-        </p>
 
         <p className="hero-fade mt-6 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
           {profile.headline}

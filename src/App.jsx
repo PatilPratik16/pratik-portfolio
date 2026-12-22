@@ -5,6 +5,7 @@ import Footer from "./components/layout/Footer";
 import Starfield from "./components/layout/Starfield";
 import CursorGlow from "./components/layout/CursorGlow";
 import ScrollProgress from "./components/layout/ScrollProgress";
+import ScrollRail from "./components/layout/ScrollRail";
 import { ToastProvider } from "./components/ui/Toast";
 import Home from "./pages/Home";
 
@@ -17,6 +18,7 @@ export default function App() {
       <Starfield />
       <CursorGlow />
       <ScrollProgress />
+      <ScrollRail />
       <Navbar />
 
       <main id="main" className="relative">

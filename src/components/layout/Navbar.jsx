@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { TbArrowRight, TbBrandGithub, TbBrandLinkedin, TbMenu2, TbX } from "react-icons/tb";
 import { navLinks, profile } from "../../data/portfolio";
 import useActiveSection from "../../hooks/useActiveSection";
+import ThemeToggle from "./ThemeToggle";
+import ThemeChoice from "./ThemeChoice";
 
 const ids = navLinks.map((l) => l.id);
 const FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint", "bg-violet text-white", "bg-orange"];
@@ -60,8 +62,8 @@ export default function Navbar() {
             <li key={l.id}>
               <a
                 href={href(l.id)}
-                className={`relative rounded-md px-3 py-2 font-mono text-xs font-bold uppercase text-ink ${
-                  active === l.id ? "" : "decoration-2 underline-offset-4 hover:underline"
+                className={`relative rounded-md px-3 py-2 font-mono text-xs font-bold uppercase ${
+                  active === l.id ? "text-on-fill" : "text-ink decoration-2 underline-offset-4 hover:underline"
                 }`}
               >
                 {active === l.id && (
@@ -78,6 +80,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <a
             href={profile.socials.github}
             target="_blank"
@@ -162,6 +165,10 @@ export default function Navbar() {
               >
                 <TbBrandLinkedin />
               </a>
+            </div>
+            <div className="container-x mt-8">
+              <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">Theme</p>
+              <ThemeChoice />
             </div>
           </motion.div>
         )}

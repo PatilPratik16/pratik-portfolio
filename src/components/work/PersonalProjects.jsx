@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { TbArrowUpRight, TbBrandGithub } from "react-icons/tb";
-import SectionHeading from "../components/ui/SectionHeading";
-import { projectFilters, projects } from "../data/portfolio";
+import { projectFilters, projects } from "../../data/portfolio";
 
 const CAT_FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint", "bg-orange"];
 
@@ -100,50 +99,42 @@ function ProjectCard({ p, index }) {
   );
 }
 
-export default function Projects() {
+/** Personal learning builds and experiments, filterable by category. */
+export default function PersonalProjects() {
   const [filter, setFilter] = useState("All");
   const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-24 sm:py-32">
-      <div className="container-x">
-        <SectionHeading
-          index="04"
-          eyebrow="Personal projects"
-          title="Playground & experiments."
-          description="Motion-heavy builds, hackathon entries and the small apps where I learned the fundamentals."
-        />
-
-        <div role="tablist" aria-label="Filter projects" className="mb-10 flex flex-wrap gap-2">
-          {projectFilters.map((f) => {
-            const count = f === "All" ? projects.length : projects.filter((p) => p.category === f).length;
-            return (
-              <button
-                key={f}
-                role="tab"
-                aria-selected={filter === f}
-                onClick={() => setFilter(f)}
-                className={`brutal-sm relative isolate rounded-md px-4 py-2 font-mono text-xs font-bold uppercase ${
-                  filter === f ? "text-white" : "bg-paper-2 text-ink"
-                }`}
-              >
-                {filter === f && (
-                  <motion.span layoutId="filter-pill" className="absolute inset-0 -z-10 rounded-[4px] bg-ink" />
-                )}
-                {f} <span className="ml-1 font-mono text-xs">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {visible.map((p) => (
-              <ProjectCard key={p.name} p={p} index={projectFilters.indexOf(p.category)} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+    <>
+      <div role="group" aria-label="Filter projects by category" className="mb-10 flex flex-wrap gap-2">
+        {projectFilters.map((f) => {
+          const count = f === "All" ? projects.length : projects.filter((p) => p.category === f).length;
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
+              className={`brutal-sm relative isolate rounded-md px-4 py-2 font-mono text-xs font-bold uppercase ${
+                filter === f ? "text-on-inverse" : "bg-paper-2 text-ink"
+              }`}
+            >
+              {filter === f && (
+                <motion.span layoutId="filter-pill" className="absolute inset-0 -z-10 rounded-[4px] bg-inverse" />
+              )}
+              {f} <span className="ml-1 font-mono text-xs">{count}</span>
+            </button>
+          );
+        })}
       </div>
-    </section>
+
+      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {visible.map((p) => (
+            <ProjectCard key={p.name} p={p} index={projectFilters.indexOf(p.category)} />
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </>
   );
 }

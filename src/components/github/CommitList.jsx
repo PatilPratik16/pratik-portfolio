@@ -45,7 +45,7 @@ export default function CommitList({ commits, limit = 6 }) {
                 onClick={() => setSelected(r.fullName)}
                 title={r.fullName === ALL ? "All repositories" : r.fullName}
                 className={`max-w-full truncate rounded-md border-2 border-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-colors ${
-                  isActive ? "bg-ink text-white" : "bg-paper-2 text-ink hover:bg-yellow"
+                  isActive ? "bg-inverse text-on-inverse" : "bg-paper-2 text-ink hover:bg-yellow"
                 }`}
               >
                 {r.name} <span className="opacity-70">{r.count}</span>

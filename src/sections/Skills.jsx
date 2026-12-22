@@ -10,7 +10,7 @@ export default function Skills() {
     <section id="skills" className="py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
-          index="05"
+          index="04"
           eyebrow="Skills & tools"
           title="My toolkit."
           description="What I use day to day, from component systems and motion to CMS modelling and the AI tools that speed it all up."

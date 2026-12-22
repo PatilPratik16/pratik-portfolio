@@ -33,13 +33,13 @@ export default function CursorGlow() {
     <>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 -z-[5] h-[480px] w-[480px] rounded-full"
+        className="pointer-events-none fixed left-0 top-0 -z-[5] h-[480px] w-[480px] rounded-full dark:h-[560px] dark:w-[560px]"
         style={{
           x: sx,
           y: sy,
           translateX: "-50%",
           translateY: "-50%",
-          background: "radial-gradient(circle, rgba(108,76,255,0.06), transparent 60%)",
+          background: "radial-gradient(circle, var(--glow-color, rgba(108,76,255,0.06)), transparent 60%)",
         }}
       />
       <motion.div

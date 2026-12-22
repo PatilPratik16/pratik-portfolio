@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 
 // Full literal class strings so Tailwind can detect them (level 0 → 4)
-const LEVELS = ["bg-ink/5", "bg-mint", "bg-lime", "bg-violet", "bg-ink"];
+const LEVELS = ["bg-ink/5 dark:bg-ink/10", "bg-mint", "bg-lime", "bg-violet", "bg-ink"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const utc = (iso) => new Date(`${iso}T00:00:00Z`);

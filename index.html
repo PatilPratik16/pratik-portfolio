@@ -10,6 +10,22 @@
     />
     <meta name="author" content="Pratik Patil" />
     <meta name="theme-color" content="#f6f1e7" />
+    <script>
+      // Apply the saved (or system) theme before first paint, so there is no flash of the wrong theme.
+      // Keep in sync with resolveTheme() and PAPER in src/lib/theme.js.
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var root = document.documentElement;
+        root.setAttribute("data-theme", t);
+        root.style.colorScheme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#121117" : "#f6f1e7");
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / social previews. Add /public/og-image.png (1200x630) and an absolute og:url after deploying. -->
