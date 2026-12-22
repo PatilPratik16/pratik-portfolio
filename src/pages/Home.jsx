@@ -3,9 +3,9 @@ import { useLocation } from "react-router-dom";
 import Hero from "../sections/Hero";
 import TechMarquee from "../sections/TechMarquee";
 import About from "../sections/About";
+import IntroVideo from "../sections/IntroVideo";
 import Experience from "../sections/Experience";
 import Work from "../sections/Work";
-import Projects from "../sections/Projects";
 import Skills from "../sections/Skills";
 import Education from "../sections/Education";
 import GitHubActivity from "../sections/GitHubActivity";
@@ -39,9 +39,9 @@ export default function Home() {
       <Hero />
       <TechMarquee />
       <About />
+      <IntroVideo />
       <Experience />
       <Work />
-      <Projects />
       <Skills />
       <Education />
       <GitHubActivity />

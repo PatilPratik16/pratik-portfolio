@@ -1,0 +1,83 @@
+/*
+ * Effects for the intro documentary that need their own keyframes. Kept out of index.css on purpose:
+ * this feature is additive. Everything that loops is switched off for prefers-reduced-motion.
+ */
+
+/* Film grain: tiny SVG noise tile, jumped around in steps so it flickers like film, not slides. */
+.iv-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  animation: iv-grain 0.9s steps(1) infinite;
+  transition: opacity 0.4s;
+}
+.group:hover .iv-grain,
+.group:focus-visible .iv-grain {
+  opacity: 0.14;
+}
+@keyframes iv-grain {
+  0% { background-position: 0 0; }
+  20% { background-position: -45px 25px; }
+  40% { background-position: 30px -60px; }
+  60% { background-position: -70px -15px; }
+  80% { background-position: 55px 45px; }
+}
+
+/* Rotating "WATCH MY STORY" ring: 20s per turn. */
+.iv-spin {
+  animation: iv-spin 20s linear infinite;
+}
+@keyframes iv-spin {
+  to { rotate: 360deg; }
+}
+
+/* Soft lime pulse around the play button (the lime cousin of animate-pulse-dot). */
+.iv-pulse {
+  animation: iv-pulse 2.2s ease-in-out infinite;
+}
+@keyframes iv-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(197 248 42 / 0.55); }
+  50% { box-shadow: 0 0 0 16px rgb(197 248 42 / 0); }
+}
+
+/* Loading spinner in the theater. */
+.iv-loader {
+  animation: iv-spin 0.8s linear infinite;
+}
+
+/*
+ * The site's highlighter only covers the lower half of the line, which works on paper but leaves the top of
+ * ink letters invisible on the dark band. Here the lime marker covers the full glyph height.
+ */
+.iv-hl {
+  background-image: linear-gradient(
+    transparent 6%,
+    var(--color-lime) 6%,
+    var(--color-lime) 94%,
+    transparent 94%
+  );
+}
+
+/* Dark theme: keep the solid full-height marker with ink-dark text (the site-wide neon marker is translucent). */
+[data-theme="dark"] .text-gradient.iv-hl {
+  --color-ink: var(--color-on-fill);
+  background-image: linear-gradient(
+    transparent 6%,
+    var(--color-lime) 6%,
+    var(--color-lime) 94%,
+    transparent 94%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-grain,
+  .iv-spin,
+  .iv-pulse {
+    animation: none !important;
+  }
+  .group:hover .iv-grain,
+  .group:focus-visible .iv-grain {
+    opacity: 0.08;
+  }
+}

@@ -34,7 +34,7 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience" ref={root} className="py-24 sm:py-32">
+    <section id="experience" ref={root} className="overflow-x-clip py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
           index="02"

@@ -265,7 +265,6 @@ export const navLinks = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
-  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
@@ -301,4 +300,26 @@ export const github = {
    * Unchanged data costs nothing: GitHub answers with 304, which doesn't count against the 60/hour limit.
    */
   refreshMinutes: 3,
+};
+
+/**
+ * Intro documentary. Paste a YouTube or Vimeo link, or a path to a self-hosted MP4 in /public (e.g. "/video/intro.mp4").
+ * The section only renders when `url` is a valid video link; leave it empty (or set `enabled: false`) to hide it completely.
+ * YouTube: the video can be Public or Unlisted, but "Allow embedding" must be ON in YouTube Studio.
+ */
+export const introVideo = {
+  enabled: true,
+  url: "", // e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX" or "https://youtu.be/XXXXXXXXXXX" or "https://vimeo.com/123456789"
+  title: "Beyond the Code",
+  subtitle: "A short documentary about how I got here, what I build, and what drives me.",
+  duration: "", // display only, e.g. "2:45"
+  poster: "", // optional custom thumbnail in /public, 1280×720 (e.g. "/video/poster.jpg"); YouTube falls back to the video's own thumbnail
+  captions: "", // optional WebVTT for self-hosted MP4 (e.g. "/video/intro.en.vtt"); YouTube/Vimeo use their own captions
+  chapters: [
+    // optional; each opens the player at that timestamp
+    // { time: "0:00", label: "Where it started" },
+    // { time: "0:40", label: "First lines of code" },
+    // { time: "1:30", label: "Shipping for the USA & Norway" },
+    // { time: "2:15", label: "What's next" },
+  ],
 };

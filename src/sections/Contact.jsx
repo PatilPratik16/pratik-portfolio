@@ -30,7 +30,7 @@ function validate(v) {
 }
 
 const inputCls =
-  "w-full rounded-lg border-[2.5px] bg-white px-4 py-3 text-sm text-ink placeholder:text-muted transition-shadow focus:shadow-brutal-sm focus:outline-none";
+  "w-full rounded-lg border-[2.5px] bg-field px-4 py-3 text-sm text-ink placeholder:text-muted transition-shadow focus:shadow-brutal-sm focus:outline-none";
 
 const CHIP_FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint"];
 const chipCls = "rounded-md border-2 border-ink p-3 text-xl text-ink";
@@ -105,7 +105,7 @@ export default function Contact() {
           <div className="relative">
             <SectionHeading
               dark
-              index="07"
+              index="06"
               eyebrow="Contact"
               title={
                 <>
