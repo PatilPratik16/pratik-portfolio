@@ -9,7 +9,6 @@ import ScrollRail from "./components/layout/ScrollRail";
 import { ToastProvider } from "./components/ui/Toast";
 import Home from "./pages/Home";
 
-const CaseStudy = lazy(() => import("./pages/CaseStudy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
@@ -25,12 +24,12 @@ export default function App() {
         <Suspense fallback={<div className="min-h-screen" />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/work/:slug" element={<CaseStudy />} />
             {/* Old multi-page URLs redirect to the matching section */}
             <Route path="/about" element={<Navigate to="/#about" replace />} />
             <Route path="/project" element={<Navigate to="/#projects" replace />} />
             <Route path="/experience" element={<Navigate to="/#experience" replace />} />
             <Route path="/hire" element={<Navigate to="/#contact" replace />} />
+            <Route path="/work/*" element={<Navigate to="/#work" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
