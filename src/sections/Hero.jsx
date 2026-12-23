@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { TbArrowDown, TbArrowUpRight, TbCopy, TbDownload, TbMapPin } from "react-icons/tb";
+import { TbArrowDown, TbArrowUpRight, TbDownload, TbMapPin } from "react-icons/tb";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import { profile, stats } from "../data/portfolio";
 import Counter from "../components/ui/Counter";
-import { useToast } from "../components/ui/Toast";
-import { copyEmail } from "../lib/copyEmail";
+import { useCopyEmail } from "../hooks/useCopyEmail";
+import CopyStatusIcon from "../components/ui/CopyStatusIcon";
 
 const STAT_FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint"];
 
@@ -20,7 +20,7 @@ function HandArrow({ className = "", d }) {
 
 export default function Hero() {
   const root = useRef(null);
-  const toast = useToast();
+  const { copied, copy } = useCopyEmail();
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
@@ -107,10 +107,14 @@ export default function Hero() {
             <TbDownload /> Resume
           </a>
           <button
-            onClick={() => copyEmail(toast)}
-            className="inline-flex items-center gap-2 break-all px-1 py-3 text-left font-mono text-sm text-ink underline decoration-violet decoration-2 underline-offset-4"
+            type="button"
+            onClick={copy}
+            aria-label={copied ? `${profile.email}, copied` : `Copy email ${profile.email}`}
+            className="inline-flex items-center gap-2 px-1 py-3 text-left font-mono text-sm text-ink"
           >
-            <TbCopy className="shrink-0" /> {profile.email}
+            <CopyStatusIcon copied={copied} />
+            <span className="break-all underline decoration-violet decoration-2 underline-offset-4">{profile.email}</span>
+            {copied && <span className="shrink-0 font-bold text-success">Copied</span>}
           </button>
         </div>
 

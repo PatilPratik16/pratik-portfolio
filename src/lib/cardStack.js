@@ -129,3 +129,29 @@ export function autoNext(active, count) {
 export function autoPlayRunning({ enabled, count, reducedMotion, held, hovered, focused, inView, pageVisible }) {
   return Boolean(enabled && count > 1 && !reducedMotion && !held && !hovered && !focused && inView && pageVisible);
 }
+
+/** Minimum horizontal travel (px) for a touch gesture to count as a swipe. */
+export const SWIPE_MIN = 50;
+
+/**
+ * Index to open after a swipe, or null if the gesture was not a swipe.
+ * A swipe must travel at least SWIPE_MIN sideways and more sideways than up/down (otherwise it is
+ * a page scroll). Swiping left opens the next card, right the previous one; stops at the ends.
+ */
+export function swipeToIndex(dx, dy, active, count) {
+  if (count <= 1 || !Number.isFinite(dx) || !Number.isFinite(dy)) return null;
+  if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return null;
+  const a = clampIndex(active, count);
+  const next = clampIndex(dx < 0 ? a + 1 : a - 1, count);
+  return next === a ? null : next;
+}
+
+/**
+ * scrollLeft that centres a tab in its horizontally scrolling row, clamped to the row's range.
+ * Pure so the row only ever scrolls sideways (scrollIntoView could also scroll the page).
+ */
+export function centredScrollLeft({ tabLeft, tabWidth, rowWidth, scrollWidth }) {
+  const max = Math.max(0, scrollWidth - rowWidth);
+  const target = tabLeft + tabWidth / 2 - rowWidth / 2;
+  return Math.min(Math.max(0, Math.round(target)), max);
+}

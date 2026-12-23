@@ -4,7 +4,6 @@ import {
   TbBrandGithub,
   TbBrandLinkedin,
   TbCheck,
-  TbCopy,
   TbDownload,
   TbLoader2,
   TbMail,
@@ -13,7 +12,8 @@ import {
 import SectionHeading from "../components/ui/SectionHeading";
 import Reveal from "../components/ui/Reveal";
 import { useToast } from "../components/ui/Toast";
-import { copyEmail } from "../lib/copyEmail";
+import { useCopyEmail } from "../hooks/useCopyEmail";
+import CopyStatusIcon from "../components/ui/CopyStatusIcon";
 import { EMAILJS } from "../config/emailjs";
 import { profile } from "../data/portfolio";
 
@@ -44,6 +44,7 @@ const BURST = Array.from({ length: 32 }, (_, i) => {
 
 export default function Contact() {
   const toast = useToast();
+  const { copied, copy: copyMail } = useCopyEmail();
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
@@ -118,17 +119,22 @@ export default function Contact() {
             <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
               <Reveal className="space-y-4">
                 <button
-                  onClick={() => copyEmail(toast)}
+                  type="button"
+                  onClick={copyMail}
+                  aria-label={copied ? `Email ${profile.email}, copied` : `Copy email ${profile.email}`}
                   className={`group ${contactCard}`}
                 >
                   <span className={`${chipCls} ${CHIP_FILLS[0]}`}>
                     <TbMail />
                   </span>
-                  <span className="flex-1">
-                    <span className="block font-mono text-xs uppercase tracking-wider text-muted">Email</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-mono text-xs uppercase tracking-wider text-muted">
+                      Email
+                      {copied && <span className="ml-2 font-bold text-success">· Copied</span>}
+                    </span>
                     <span className="mt-0.5 block break-all font-medium text-ink">{profile.email}</span>
                   </span>
-                  <TbCopy className="shrink-0 text-ink" />
+                  <CopyStatusIcon copied={copied} className="text-ink" />
                 </button>
                 <a
                   href={profile.socials.linkedin}

@@ -14,6 +14,9 @@ import {
   PEEK,
   stackLayout,
   stackPadding,
+  SWIPE_MIN,
+  swipeToIndex,
+  centredScrollLeft,
   TILTS,
 } from "./cardStack.js";
 
@@ -167,4 +170,33 @@ test("autoPlayRunning runs only when nothing holds it back", () => {
   assert.equal(autoPlayRunning({ ...base, inView: false }), false, "scrolled away");
   assert.equal(autoPlayRunning({ ...base, pageVisible: false }), false, "tab hidden");
   assert.equal(autoPlayRunning({}), false);
+});
+
+test("swipeToIndex: left opens the next card, right the previous one", () => {
+  assert.equal(swipeToIndex(-80, 5, 0, 3), 1);
+  assert.equal(swipeToIndex(80, -5, 2, 3), 1);
+  assert.equal(swipeToIndex(-SWIPE_MIN, 0, 1, 3), 2); // exactly the threshold counts
+});
+
+test("swipeToIndex ignores taps, short drags and vertical scrolls", () => {
+  assert.equal(swipeToIndex(-(SWIPE_MIN - 1), 0, 0, 3), null, "too short");
+  assert.equal(swipeToIndex(-80, 120, 0, 3), null, "mostly vertical: a page scroll");
+  assert.equal(swipeToIndex(-80, 80, 0, 3), null, "diagonal tie is not a swipe");
+  assert.equal(swipeToIndex(0, 0, 0, 3), null, "tap");
+  assert.equal(swipeToIndex(NaN, 0, 0, 3), null);
+});
+
+test("swipeToIndex stops at the ends and needs more than one card", () => {
+  assert.equal(swipeToIndex(-80, 0, 2, 3), null);
+  assert.equal(swipeToIndex(80, 0, 0, 3), null);
+  assert.equal(swipeToIndex(-80, 0, 0, 1), null);
+  assert.equal(swipeToIndex(-80, 0, 0, 0), null);
+});
+
+test("centredScrollLeft centres the tab and stays within the row", () => {
+  // row 300 wide, content 1000 wide; tab at 500 (100 wide) -> centre 550 -> scrollLeft 400
+  assert.equal(centredScrollLeft({ tabLeft: 500, tabWidth: 100, rowWidth: 300, scrollWidth: 1000 }), 400);
+  assert.equal(centredScrollLeft({ tabLeft: 0, tabWidth: 100, rowWidth: 300, scrollWidth: 1000 }), 0, "clamped at start");
+  assert.equal(centredScrollLeft({ tabLeft: 950, tabWidth: 50, rowWidth: 300, scrollWidth: 1000 }), 700, "clamped at end");
+  assert.equal(centredScrollLeft({ tabLeft: 50, tabWidth: 50, rowWidth: 500, scrollWidth: 400 }), 0, "row does not scroll");
 });
