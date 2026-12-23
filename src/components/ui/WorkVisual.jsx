@@ -15,12 +15,16 @@ export default function WorkVisual({ work, className = "" }) {
       </div>
       <div className="overflow-hidden rounded-b-[0.6rem]">
         {work.image ? (
-          <img
-            src={work.image}
-            alt={`${work.name} website screenshot`}
-            loading="lazy"
-            className="aspect-[16/9] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-          />
+          <div className="bg-paper-2 p-2 sm:p-2.5">
+            <div className="overflow-hidden rounded-md border-2 border-ink">
+              <img
+                src={work.image}
+                alt={`${work.name} website screenshot`}
+                loading="lazy"
+                className="block aspect-[16/9] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+          </div>
         ) : (
           <div className={`relative grid aspect-[16/9] place-items-center ${work.accent}`}>
             <div className="grid-bg absolute inset-0" />

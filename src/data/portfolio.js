@@ -94,7 +94,7 @@ export const experience = [
 ];
 
 /**
- * Client work. Shown as large "Featured work" cards and as case-study pages at /work/:slug.
+ * Client work. Shown as large "Production sites" cards in the Work section.
  * Add real screenshots to /public/work/ and set `image`. Add measurable `results` when you have them
  * (e.g. Lighthouse scores, load time before/after, number of CMS-managed pages).
  */
@@ -106,7 +106,7 @@ export const clientWork = [
     country: "USA",
     year: "2026",
     url: "https://inshape.com",
-    image: null,
+    image: "/work/inshape.webp",
     accent: "bg-lime",
     role: "Frontend Developer: UI rebuild & CMS integration",
     summary:
@@ -128,7 +128,7 @@ export const clientWork = [
     country: "Norway",
     year: "2026",
     url: "https://improveperformance.ai",
-    image: null,
+    image: "/work/improve.webp",
     accent: "bg-pink",
     role: "Frontend Developer: Job Portal & performance site",
     summary:
@@ -143,6 +143,20 @@ export const clientWork = [
     results: [],
     stack: ["Next.js", "React", "Sanity CMS"],
     status: "Ongoing",
+  },
+  {
+    slug: "ciphernutz",
+    name: "Ciphernutz",
+    client: "Ciphernutz IT Services: company website",
+    country: "India",
+    year: "2026",
+    url: "https://ciphernutz.com",
+    image: "/work/ciphernutz.webp",
+    accent: "bg-mint",
+    role: "Frontend Developer: UI/UX enhancement & new modules",
+    summary:
+      "Enhanced the UI and UX across the whole Ciphernutz company website and integrated new modules into the site.",
+    stack: ["Next.js", "React"],
   },
 ];
 

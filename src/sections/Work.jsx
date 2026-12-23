@@ -62,7 +62,7 @@ export default function Work() {
           index="03"
           eyebrow="Work"
           title="Built for clients. Built to learn."
-          description="Production sites I shipped at Ciphernutz for clients in the USA and Norway, plus the personal projects where I learned the craft."
+          description="Production sites I shipped at Ciphernutz, for clients in the USA and Norway and for the Ciphernutz website itself, plus the personal projects where I learned the craft."
         />
 
         <div
