@@ -9,6 +9,7 @@ import {
   fetchGitHubData,
   isOwnCommit,
   loadGitHubData,
+  mixCommits,
   readCachedGitHubData,
   resolveCommitSources,
   timeAgo,
@@ -208,6 +209,32 @@ test("forks, archived repos and excludeRepos are skipped (case-insensitive)", as
   const d = await fetchGitHubData(baseConfig);
   assert.deepEqual(d.repos.map((r) => r.name), ["real"]);
   assert.deepEqual(d.commits.map((c) => c.repo), ["real"]);
+});
+
+test("mixCommits includes every repo even when one repo has all the newest commits", () => {
+  const c = (repoFullName, id) => ({ repoFullName, id });
+  const list = [c("busy", 1), c("busy", 2), c("busy", 3), c("busy", 4), c("busy", 5), c("b", 6), c("c", 7), c("d", 8)];
+  assert.deepEqual(mixCommits(list, 6).map((x) => x.id), [1, 2, 3, 6, 7, 8]);
+  assert.deepEqual(mixCommits(list, 2).map((x) => x.id), [1, 6]);
+  assert.deepEqual(mixCommits(list.slice(0, 3), 6).map((x) => x.id), [1, 2, 3]);
+});
+
+test("repo cards match the commit feed's repos, ordered by latest commit", async () => {
+  routes = standardRoutes({
+    repos: [repo("r1", 1), repo("no-commits", 2), repo("r3", 3), repo("not-read", 4)],
+    commitsByRepo: { [`${USER}/r1`]: [commit("older", 50)], [`${USER}/r3`]: [commit("newest", 3)], [`${USER}/no-commits`]: [] },
+  });
+  const d = await fetchGitHubData(baseConfig);
+  assert.deepEqual(d.repos.map((r) => r.name), ["r3", "r1"]);
+  assert.deepEqual(d.repos.map((r) => r.fullName), [...new Set(d.commits.map((c) => c.repoFullName))]);
+});
+
+test("if commits fail, cards follow the previous commits, or the latest pushed repos when there are none", async () => {
+  routes = standardRoutes({ repos: [repo("a", 1), repo("b", 2)], commitsByRepo: { [`${USER}/b`]: [commit("x", 2)] } });
+  const first = await fetchGitHubData(baseConfig);
+  routes = standardRoutes({ repos: [repo("a", 1), repo("b", 2)], commitsByRepo: {} });
+  assert.deepEqual((await fetchGitHubData(baseConfig, undefined, first)).repos.map((r) => r.name), ["b"]);
+  assert.deepEqual((await fetchGitHubData(baseConfig)).repos.map((r) => r.name), ["a", "b"]);
 });
 
 /* ---------- authorship ---------- */

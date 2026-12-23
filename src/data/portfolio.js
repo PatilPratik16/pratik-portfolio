@@ -292,7 +292,10 @@ export const github = {
   username: "PatilPratik16",
   /** Repos never shown in the repo list or commit feed (e.g. the profile README repo). */
   excludeRepos: ["PatilPratik16"],
-  /** How many recently pushed repos to show in the "Recently pushed" cards. */
+  /**
+   * Max "Recently pushed" cards. The commits feed decides which repos appear: same repos and order as its tabs.
+   * Keep this equal to `commitSourceRepos` so every tab has a card.
+   */
   repoCount: 4,
   /**
    * Repos to read commits from. Leave empty to use your `commitSourceRepos` most recently pushed repos.
@@ -300,7 +303,7 @@ export const github = {
    * public repo (e.g. an org project you contribute to). Example: ["pratik-portfolio", "DSA-Sher"]
    */
   commitRepos: [],
-  commitSourceRepos: 3,
+  commitSourceRepos: 4,
   /** Commits fetched per repo (shown in that repo's tab), and how many the "All" tab shows. */
   commitsPerRepo: 5,
   commitCount: 6,
