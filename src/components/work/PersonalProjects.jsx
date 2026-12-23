@@ -1,9 +1,17 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { TbArrowUpRight, TbBrandGithub } from "react-icons/tb";
+import { motion } from "framer-motion";
+import { TbBrandGithub, TbExternalLink } from "react-icons/tb";
+import CardStack from "../ui/CardStack";
+import Tag from "../ui/Tag";
+import WorkVisual from "../ui/WorkVisual";
 import { projectFilters, projects } from "../../data/portfolio";
 
+/** Strip and tab colours, picked by a project's place in the full list so it keeps its colour under any filter. */
+const STRIP_FILLS = ["bg-lime", "bg-pink", "bg-mint", "bg-orange"];
 const CAT_FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint", "bg-orange"];
+
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const domain = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 /** 12-point starburst "sticker" (decorative; the featured state is also exposed as sr-only text). */
 function Starburst() {
@@ -13,7 +21,7 @@ function Starburst() {
     return `${(44 + r * Math.cos(a)).toFixed(1)},${(44 + r * Math.sin(a)).toFixed(1)}`;
   }).join(" ");
   return (
-    <span className="pointer-events-none absolute right-3 top-3 z-10 rotate-12">
+    <span className="pointer-events-none absolute -right-3 -top-5 z-20 rotate-12">
       <svg aria-hidden="true" viewBox="0 0 88 88" className="h-16 w-16">
         <polygon points={pts} className="fill-yellow stroke-ink" strokeWidth="2.5" strokeLinejoin="round" />
         <text x="44" y="49" textAnchor="middle" className="fill-ink font-mono text-[15px] font-bold">
@@ -25,81 +33,7 @@ function Starburst() {
   );
 }
 
-function ProjectCard({ p, index }) {
-  // Cursor-following spotlight via CSS variables (no re-renders)
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-
-  return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.3 }}
-      onMouseMove={onMove}
-      className="group card press relative flex flex-col overflow-hidden"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: "radial-gradient(400px circle at var(--mx) var(--my), rgba(255,210,63,0.18), transparent 40%)" }}
-      />
-      <div className="relative overflow-hidden border-b-[2.5px] border-ink">
-        <img
-          src={p.image}
-          alt={`${p.name} screenshot`}
-          loading="lazy"
-          width="1200"
-          height="540"
-          className="aspect-[16/9] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-        />
-        {p.featured && (
-          <Starburst />
-        )}
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-ink">{p.name}</h3>
-          <span className={`sticker shrink-0 ${CAT_FILLS[index % CAT_FILLS.length]}`}>{p.category}</span>
-        </div>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{p.description}</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {p.tags.map((t) => (
-            <span key={t} className="font-mono text-[11px] font-bold text-violet">
-              #{t.replace(/\s+/g, "")}
-            </span>
-          ))}
-        </div>
-        <div className="relative z-20 mt-5 flex items-center gap-4 text-sm">
-          <a
-            href={p.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-ink underline decoration-2 underline-offset-4 hover:decoration-violet"
-          >
-            Live demo <TbArrowUpRight />
-          </a>
-          {p.repo && (
-            <a
-              href={p.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-ink-soft hover:text-ink"
-            >
-              <TbBrandGithub /> Code
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.article>
-  );
-}
-
-/** Personal learning builds and experiments, filterable by category. */
+/** Personal learning builds and experiments: category filters on top of an auto-playing card stack. */
 export default function PersonalProjects() {
   const [filter, setFilter] = useState("All");
   const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
@@ -128,13 +62,69 @@ export default function PersonalProjects() {
         })}
       </div>
 
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {visible.map((p) => (
-            <ProjectCard key={p.name} p={p} index={projectFilters.indexOf(p.category)} />
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      {/* Keyed by filter: a new filter starts a fresh stack on its first project. */}
+      <CardStack
+        key={filter}
+        items={visible}
+        label="Personal projects"
+        noun="project"
+        getKey={(p) => slug(p.name)}
+        getName={(p) => p.name}
+        getAccent={(p) => STRIP_FILLS[projects.indexOf(p) % STRIP_FILLS.length]}
+        getStripMeta={(p, side) => (side === "above" ? domain(p.live) : p.category)}
+        renderOpen={({ item: p, index, dark, titleId }) => (
+          <>
+            <div className={`relative ${index % 2 ? "lg:order-2" : ""}`}>
+              <WorkVisual work={{ name: p.name, url: p.live, image: p.image }} />
+              {p.featured && <Starburst />}
+            </div>
+            <div>
+              <p className="flex flex-wrap items-center gap-2">
+                <span className={`sticker ${dark ? "bg-blue text-white" : "bg-pink text-ink"}`}>
+                  ✦ PROJECT {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className={`sticker ${CAT_FILLS[projectFilters.indexOf(p.category) % CAT_FILLS.length]}`}>
+                  {p.category}
+                </span>
+              </p>
+              <h3
+                id={titleId}
+                className={`mt-4 font-display text-2xl font-black uppercase tracking-tight [overflow-wrap:anywhere] sm:text-4xl ${
+                  dark ? "text-on-inverse" : "text-ink"
+                }`}
+              >
+                {p.name}
+              </h3>
+              <p className={`mt-5 leading-relaxed ${dark ? "text-on-inverse/80" : "text-ink-soft"}`}>{p.description}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {p.tags.map((t) => (
+                  <Tag key={t} name={t} />
+                ))}
+              </div>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href={p.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press inline-flex items-center gap-2 rounded-lg border-[2.5px] border-ink bg-paper-2 px-5 py-2.5 font-mono text-sm font-bold uppercase text-ink shadow-brutal"
+                >
+                  Live demo <TbExternalLink />
+                </a>
+                {p.repo && (
+                  <a
+                    href={p.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="press inline-flex items-center gap-2 rounded-lg border-[2.5px] border-ink bg-lime px-5 py-2.5 font-mono text-sm font-bold uppercase text-ink shadow-brutal"
+                  >
+                    <TbBrandGithub /> Code
+                  </a>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      />
     </>
   );
 }
