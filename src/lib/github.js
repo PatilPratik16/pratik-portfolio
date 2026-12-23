@@ -140,6 +140,16 @@ export function resolveCommitSources(config, ownRepos) {
   return (ownRepos || []).slice(0, config.commitSourceRepos ?? 3);
 }
 
+/**
+ * Repo cards follow the commits feed: only repos with commits in it, latest commit first (same order as
+ * the tabs). If there are no commits to go by, falls back to the most recently pushed repos.
+ */
+export function reposFromCommits(commits, ownRepos, limit) {
+  const byName = new Map(ownRepos.map((r) => [r.fullName, r]));
+  const active = [...new Set((commits || []).map((c) => c.repoFullName))].map((n) => byName.get(n)).filter(Boolean);
+  return (active.length ? active : ownRepos).slice(0, limit);
+}
+
 /* ---------- public API ---------- */
 
 /**
@@ -189,7 +199,7 @@ export async function fetchGitHubData(config, signal, previous = null) {
 
   const fresh = {
     profile: profileRes.status === "fulfilled" ? toProfile(profileRes.value) : null,
-    repos: ownRepos ? ownRepos.slice(0, config.repoCount) : null,
+    repos: ownRepos ? reposFromCommits(commits ?? previous?.commits, ownRepos, config.repoCount) : null,
     topLanguage: ownRepos ? mostCommon(ownRepos.map((r) => r.language).filter(Boolean)) : null,
     commits,
     contributions: contribRes.status === "fulfilled" && contribRes.value ? toContributions(contribRes.value) : null,
@@ -210,6 +220,25 @@ export async function loadGitHubData(config, signal) {
   const cached = readCachedGitHubData(config.username);
   if (cached && Date.now() - cached.savedAt < (config.refreshMinutes ?? 3) * 60_000) return cached.data;
   return fetchGitHubData(config, signal, cached?.data);
+}
+
+/**
+ * Picks `limit` commits so one busy repo can't crowd out the others: the latest commit of every repo
+ * first, then the next newest overall. Expects `commits` newest first and returns them newest first.
+ */
+export function mixCommits(commits, limit) {
+  const seen = new Set();
+  const latest = [];
+  const rest = [];
+  for (const c of commits) {
+    if (seen.has(c.repoFullName)) rest.push(c);
+    else {
+      seen.add(c.repoFullName);
+      latest.push(c);
+    }
+  }
+  const picked = new Set([...latest, ...rest].slice(0, limit));
+  return commits.filter((c) => picked.has(c));
 }
 
 export const hasGitHubData = (d) => !!(d && (d.profile || d.repos?.length || d.commits?.length));

@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { TbArrowUpRight, TbGitCommit } from "react-icons/tb";
-import { timeAgo } from "../../lib/github";
+import { mixCommits, timeAgo } from "../../lib/github";
 
 const FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint", "bg-orange"];
 const ALL = "__all__";
 
 /**
  * Latest commits with repo-wise tabs.
- * "All" shows the newest `limit` commits across repos; a repo tab shows every fetched commit for that repo.
+ * "All" shows `limit` recent commits with every repo represented; a repo tab shows every fetched commit for that repo.
  */
 export default function CommitList({ commits, limit = 6 }) {
   const [selected, setSelected] = useState(ALL);
@@ -26,7 +26,7 @@ export default function CommitList({ commits, limit = 6 }) {
 
   // If a refresh removes the selected repo, fall back to "All"
   const active = selected !== ALL && repos.some((r) => r.fullName === selected) ? selected : ALL;
-  const visible = active === ALL ? commits.slice(0, limit) : commits.filter((c) => c.repoFullName === active);
+  const visible = active === ALL ? mixCommits(commits, limit) : commits.filter((c) => c.repoFullName === active);
   const fillFor = (fullName) => repos.find((r) => r.fullName === fullName)?.fill || FILLS[0];
   const activeRepo = repos.find((r) => r.fullName === active);
 
