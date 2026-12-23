@@ -52,11 +52,11 @@ export const experience = [
     current: true,
     points: [
       "Develop frontends for international client projects with Next.js, React, Butter CMS and Sanity CMS.",
-      "Rebuilt the UI for InShape (inshape.com), a USA-based gym platform, and integrated Butter CMS so site content is manageable and consistent.",
+      "Launched InShape Family Fitness (inshape.com), a fitness club discovery and membership platform adopted across California, driving 100+ new member subscriptions daily with Next.js, Google Maps API, Butter CMS and MongoDB.",
       "Built the frontend for Improve Job Portal (Norway), including improveperformance.ai, with Sanity-driven icons, images and copy across the site.",
       "Continuing development on the IPTS section of improveperformance.ai.",
     ],
-    stack: ["Next.js", "React", "Butter CMS", "Sanity CMS"],
+    stack: ["Next.js", "React", "Butter CMS", "Sanity CMS", "Google Maps API", "MongoDB"],
   },
   {
     company: "Ciphernutz IT Services",
@@ -101,16 +101,16 @@ export const experience = [
 export const clientWork = [
   {
     slug: "inshape",
-    name: "InShape",
-    client: "USA-based gym & fitness platform",
+    name: "InShape Family Fitness",
+    client: "California fitness club network",
     country: "USA",
     year: "2026",
     url: "https://inshape.com",
     image: "/work/inshape.webp",
     accent: "bg-lime",
-    role: "Frontend Developer: UI rebuild & CMS integration",
+    role: "Frontend Developer: club discovery & membership platform",
     summary:
-      "Rebuilt the UI of a US fitness brand's website and moved its content onto Butter CMS so the marketing team can update pages without a developer.",
+      "Launched a fitness club discovery and membership platform adopted across California, driving 100+ new member subscriptions daily through responsive, location-based user experiences.",
     challenge:
       "The existing site's content was hard-coded and inconsistent across pages, so every copy or image change needed a developer.",
     approach: [
@@ -119,7 +119,7 @@ export const clientWork = [
       "Kept content structure consistent across pages so the brand reads the same everywhere.",
     ],
     results: [],
-    stack: ["Next.js", "React", "Butter CMS"],
+    stack: ["Next.js", "Google Maps API", "Butter CMS", "MongoDB"],
   },
   {
     slug: "improve-performance",
