@@ -237,7 +237,7 @@ export const skills = [
     group: "Frontend",
     items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Framer Motion"],
   },
-  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "C"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript"] },
   { group: "CMS & Content", items: ["Butter CMS", "Sanity CMS"] },
   { group: "Backend & Data", items: ["Node.js", "Express.js", "MongoDB"] },
   {
