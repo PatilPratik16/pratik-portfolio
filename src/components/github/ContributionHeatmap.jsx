@@ -34,7 +34,7 @@ export default function ContributionHeatmap({ days, total }) {
 
   return (
     <figure>
-      <div ref={scrollRef} className="overflow-x-auto pb-2">
+      <div ref={scrollRef} data-lenis-prevent-horizontal className="overflow-x-auto pb-2">
         <div
           className="mx-auto w-max"
           role="img"

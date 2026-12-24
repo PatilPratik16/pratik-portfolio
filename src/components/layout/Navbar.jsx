@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { TbArrowRight, TbBrandGithub, TbBrandLinkedin, TbMenu2, TbX } from "react-icons/tb";
 import { navLinks, profile } from "../../data/portfolio";
+import { lockScroll, unlockScroll } from "../../lib/smoothScroll";
 import useActiveSection from "../../hooks/useActiveSection";
 import ThemeToggle from "./ThemeToggle";
 import ThemeChoice from "./ThemeChoice";
@@ -29,10 +30,16 @@ export default function Navbar() {
   // Close the mobile menu on navigation and lock body scroll while it's open
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    lockScroll();
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      unlockScroll();
+    };
   }, [open]);
 
   const href = (id) => (isHome ? `#${id}` : `/#${id}`);

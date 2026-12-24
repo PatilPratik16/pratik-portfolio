@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /* `dark:` variant driven by <html data-theme="dark"> (set before first paint by the boot script in index.html). */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
@@ -65,7 +66,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* No scroll-behavior: smooth here: it would fight Lenis (see lib/smoothScroll.js) */
     scroll-padding-top: 5rem;
     -webkit-tap-highlight-color: transparent;
   }
@@ -82,7 +83,6 @@
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
@@ -302,8 +302,13 @@
     stroke 0.45s ease !important;
 }
 
+/* Sideways scrollers: undo Lenis' `overscroll-behavior: contain`, so vertical swipes over them still move the page */
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: auto;
+}
+
 /* ---------- Custom page scrollbar (see components/layout/ScrollRail.jsx) ---------- */
-/* Hide the native root scrollbar only; inner scrollers keep theirs. Scrolling itself stays native. */
+/* Hide the native root scrollbar only; inner scrollers keep theirs. */
 html {
   scrollbar-width: none;
 }

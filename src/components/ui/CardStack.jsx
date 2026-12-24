@@ -180,6 +180,7 @@ export default function CardStack({ items, getKey, getName, getAccent, getStripM
         {count > 1 && (
           <div
             ref={tabRowRef}
+            data-lenis-prevent-horizontal
             role="group"
             aria-label={`Choose a ${noun}`}
             className="-mx-1 mb-8 flex gap-3 overflow-x-auto px-1 pb-3 pt-1 [scrollbar-width:thin] sm:mb-10 sm:flex-wrap sm:overflow-visible"

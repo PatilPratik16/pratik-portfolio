@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { navLinks } from "../../data/portfolio";
+import { scrollToTarget, stopGlide } from "../../lib/smoothScroll";
 
 const MIN_THUMB = 44;
 const IDLE_MS = 1100;
@@ -10,11 +11,10 @@ const docMetrics = () => {
   return { docH: el.scrollHeight, vh: window.innerHeight, y: window.scrollY };
 };
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /**
  * Custom vertical scrollbar for the page (the native one is hidden in index.css).
- * Purely a pointer affordance: wheel, keyboard and touch scrolling stay native, so the rail is aria-hidden.
+ * Purely a pointer affordance, so it is aria-hidden: the wheel glides through Lenis (lib/smoothScroll.js), while
+ * keyboard and touch scrolling stay native. Dragging the thumb is immediate; track and tick clicks glide.
  * Position updates write styles straight to the DOM (no re-render per scroll frame).
  */
 export default function ScrollRail() {
@@ -94,14 +94,12 @@ export default function ScrollRail() {
     };
   }, [measure, paint, wake]);
 
-  const scrollToY = (top, smooth) =>
-    window.scrollTo({ top, behavior: smooth && !reducedMotion() ? "smooth" : "instant" });
-
   const onThumbDown = (e) => {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
+    stopGlide();
     drag.current = { startY: e.clientY, startScroll: window.scrollY };
     setDragging(true);
   };
@@ -110,7 +108,7 @@ export default function ScrollRail() {
     if (!drag.current) return;
     const { trackH, thumbH, max } = geo.current;
     const room = Math.max(1, trackH - thumbH);
-    scrollToY(drag.current.startScroll + ((e.clientY - drag.current.startY) / room) * max, false);
+    scrollToTarget(drag.current.startScroll + ((e.clientY - drag.current.startY) / room) * max, { immediate: true });
   };
 
   const onThumbUp = () => {
@@ -124,13 +122,10 @@ export default function ScrollRail() {
     if (e.button !== 0 || e.target !== e.currentTarget) return;
     const { trackH, thumbH, max } = geo.current;
     const y = e.clientY - e.currentTarget.getBoundingClientRect().top - thumbH / 2;
-    scrollToY((Math.min(Math.max(0, y), trackH - thumbH) / Math.max(1, trackH - thumbH)) * max, true);
+    scrollToTarget((Math.min(Math.max(0, y), trackH - thumbH) / Math.max(1, trackH - thumbH)) * max);
   };
 
-  const jumpTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth" });
-  };
+  const jumpTo = (id) => scrollToTarget(document.getElementById(id));
 
   const awake = active || dragging;
 

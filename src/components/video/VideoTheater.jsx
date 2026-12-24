@@ -137,6 +137,7 @@ export default function VideoTheater({ parsed, config, chapters, poster, start, 
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
+      data-lenis-prevent
       className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain"
     >
       <motion.div
