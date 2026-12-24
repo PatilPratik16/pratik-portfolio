@@ -1,5 +1,6 @@
 import { TbArrowUp, TbBrandGithub, TbBrandLinkedin, TbMail } from "react-icons/tb";
 import { profile } from "../../data/portfolio";
+import { scrollToTarget } from "../../lib/smoothScroll";
 import ThemeChoice from "./ThemeChoice";
 
 const iconBtn = "brutal-sm press grid h-10 w-10 place-items-center rounded-md bg-paper-2 text-lg text-ink";
@@ -25,7 +26,7 @@ export default function Footer() {
             <TbMail />
           </a>
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => scrollToTarget(0)}
             aria-label="Back to top"
             className="brutal-sm press ml-2 grid h-10 w-10 place-items-center rounded-md bg-yellow text-lg text-ink"
           >

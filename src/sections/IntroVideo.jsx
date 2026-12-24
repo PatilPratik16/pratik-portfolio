@@ -11,6 +11,7 @@ import {
   readDeepLink,
   withVideoParams,
 } from "../lib/video";
+import { lockScroll, scrollToTarget, unlockScroll } from "../lib/smoothScroll";
 import { introVideo } from "../data/portfolio";
 import PosterCard from "../components/video/PosterCard";
 import ChapterList from "../components/video/ChapterList";
@@ -94,7 +95,7 @@ function IntroVideoBand() {
   useEffect(() => {
     if (!READY || !deepLink.video || window.location.hash) return;
     const id = setTimeout(() => {
-      root.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+      scrollToTarget(root.current, { center: true });
     }, 150);
     return () => clearTimeout(id);
   }, [deepLink]);
@@ -107,6 +108,7 @@ function IntroVideoBand() {
     const prevPadding = body.style.paddingRight;
     const scrollbar = window.innerWidth - documentElement.clientWidth;
     body.style.overflow = "hidden";
+    lockScroll();
     if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
     const app = document.getElementById("root");
     const prevInert = app?.inert ?? false;
@@ -115,6 +117,7 @@ function IntroVideoBand() {
     return () => {
       body.style.overflow = prevOverflow;
       body.style.paddingRight = prevPadding;
+      unlockScroll();
       if (app) app.inert = prevInert;
       trigger?.focus({ preventScroll: true });
     };

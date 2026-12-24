@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 import Hero from "../sections/Hero";
 import TechMarquee from "../sections/TechMarquee";
 import About from "../sections/About";
@@ -12,19 +12,28 @@ import GitHubActivity from "../sections/GitHubActivity";
 import Contact from "../sections/Contact";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { ScrollTrigger } from "../lib/gsap";
+import { scrollToTarget } from "../lib/smoothScroll";
 
 export default function Home() {
   useDocumentTitle();
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
+  const navigationType = useNavigationType();
+  const arrived = useRef(false);
 
-  // Support deep links like /#contact (incl. arriving from another route)
+  // The one place that scrolls to a #hash: deep links like /#contact (incl. arriving from another route) and
+  // clicks on section links (see useSmoothScroll). `key` changes on every click, so repeating a link works.
   useEffect(() => {
-    if (!hash) return;
-    const id = setTimeout(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
-    }, 80);
+    // Back/forward within the page: the browser restores the scroll position itself
+    if (arrived.current && navigationType === "POP") return;
+    const id = setTimeout(
+      () => {
+        arrived.current = true;
+        if (hash) scrollToTarget(document.getElementById(hash.slice(1)));
+      },
+      arrived.current ? 0 : 80
+    );
     return () => clearTimeout(id);
-  }, [hash]);
+  }, [hash, key, navigationType]);
 
   // Recalculate scroll-trigger positions once images/fonts have loaded
   useEffect(() => {

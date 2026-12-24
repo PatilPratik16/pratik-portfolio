@@ -8,10 +8,13 @@ import ScrollProgress from "./components/layout/ScrollProgress";
 import ScrollRail from "./components/layout/ScrollRail";
 import { ToastProvider } from "./components/ui/Toast";
 import Home from "./pages/Home";
+import useSmoothScroll from "./hooks/useSmoothScroll";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
+  useSmoothScroll();
+
   return (
     <ToastProvider>
       <Starfield />
