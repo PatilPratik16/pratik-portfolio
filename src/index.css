@@ -75,6 +75,103 @@
   50% { box-shadow: 0 0 18px 6px var(--glow); }
 }
 
+/*
+ * Toolkit console (see sections/Skills.jsx and components/skills/SkillOrbit.jsx). `--tone` is the group's colour.
+ * Light theme: ink on paper with solid colour fills, like the site's cards. Dark theme: glowing lines on night.
+ */
+.toolkit-console {
+  --console: var(--color-paper-2);
+  --console-text: var(--color-ink);
+  --console-soft: var(--color-ink-soft);
+  --console-line: var(--color-ink);
+  --console-dot: rgb(17 17 17 / 0.2);
+  --line-tone: 58%; /* how much of a group's colour its ring keeps; the rest is ink, as pastels vanish on paper */
+  --haze: 38%;
+  background: var(--console);
+  color: var(--console-text);
+  box-shadow: 8px 8px 0 0 var(--color-violet);
+}
+[data-theme="dark"] .toolkit-console {
+  --console: var(--color-night);
+  --console-text: #ffffff;
+  --console-soft: rgb(255 255 255 / 0.8);
+  --console-line: rgb(255 255 255 / 0.2);
+  --console-dot: rgb(255 255 255 / 0.16);
+  --line-tone: 100%;
+  --haze: 22%;
+}
+.toolkit-console .console-line {
+  border-color: var(--console-line);
+}
+.toolkit-title {
+  background: var(--tone);
+  color: var(--color-on-fill);
+}
+[data-theme="dark"] .toolkit-title {
+  background: transparent;
+  color: var(--tone);
+}
+.toolkit-row {
+  color: var(--console-soft);
+}
+.toolkit-name {
+  color: var(--console-text);
+}
+[data-theme="dark"] .toolkit-name {
+  color: var(--tone);
+}
+.toolkit-row[data-open] {
+  background: var(--tone);
+  color: var(--color-on-fill);
+}
+.toolkit-row[data-open] .toolkit-name {
+  color: inherit;
+}
+.orbit-floor {
+  background:
+    radial-gradient(circle at center, color-mix(in oklab, var(--tone) var(--haze), transparent), transparent 62%),
+    radial-gradient(circle, var(--console-dot) 1px, transparent 1.5px) center / 24px 24px;
+}
+.orbit-ring {
+  stroke: color-mix(in oklab, var(--tone) var(--line-tone), var(--color-on-fill));
+}
+.orbit-core {
+  background: var(--tone);
+  color: var(--color-on-fill);
+  box-shadow: 0 0 0 2.5px var(--color-ink), 0 0 0 8px var(--console), 0 0 0 10px var(--color-ink);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+[data-theme="dark"] .orbit-core {
+  box-shadow: 0 0 0 6px var(--console), 0 0 0 8px var(--tone), 0 0 48px 8px color-mix(in oklab, var(--tone) 55%, transparent);
+}
+.orbit-chip {
+  background: var(--console);
+  border: 2px solid var(--color-ink);
+  color: var(--color-ink);
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+[data-theme="dark"] .orbit-chip {
+  border-color: var(--tone);
+  color: var(--tone);
+}
+.orbit-node[data-open] .orbit-chip {
+  background: var(--tone);
+  color: var(--color-on-fill);
+  box-shadow: var(--shadow-brutal-sm);
+}
+[data-theme="dark"] .orbit-node[data-open] .orbit-chip {
+  box-shadow: 0 0 22px color-mix(in oklab, var(--tone) 50%, transparent);
+}
+.orbit-label {
+  background: var(--console);
+  color: var(--console-text);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.orbit-node[data-open] .orbit-label {
+  opacity: 1;
+}
+
 @layer base {
   html {
     /* No scroll-behavior: smooth here: it would fight Lenis (see lib/smoothScroll.js) */
