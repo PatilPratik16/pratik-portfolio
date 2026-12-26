@@ -26,7 +26,7 @@ export const profile = {
   headline:
     "I build fast, animated and content-driven websites for international clients using Next.js, React and headless CMS.",
   summary: [
-    "I'm a Frontend Developer at Ciphernutz IT Services, shipping production websites for clients in the USA and Norway. My day-to-day is Next.js, React, Tailwind CSS and headless CMS platforms like Butter CMS and Sanity, turning designs into pages that content teams can actually manage.",
+    "I'm a Software Engineer at Ciphernutz IT Services, shipping production websites for clients in the USA and Norway. My day-to-day is Next.js, React, Tailwind CSS and headless CMS platforms like Butter CMS and Sanity, turning designs into pages that content teams can actually manage.",
     "I care about the details that make an interface feel alive: scroll-driven storytelling with GSAP, micro-interactions with Framer Motion, and responsive layouts that hold up on every screen.",
     "Before frontend became my full-time focus, I built REST APIs with Node.js, Express and MongoDB, so I'm comfortable on both sides of the stack and with the conversations that happen between them.",
   ],
@@ -39,46 +39,51 @@ export const profile = {
 export const stats = [
   { value: 2, suffix: "", label: "International client platforms" },
   { value: 2, suffix: "", label: "Countries served (USA, Norway)" },
-  { value: 4, suffix: "", label: "Industry roles since 2024" },
+  { value: 3, suffix: "", label: "Industry roles since 2024" },
   { value: 12, suffix: "+", label: "Months at Ciphernutz" },
 ];
 
+/**
+ * Newest first. The Experience section draws these as numbered stops on a road map, oldest on the left.
+ * `art` picks the little drawing at the stop: a key of ART in src/components/experience/StopArt.jsx.
+ */
 export const experience = [
   {
     company: "Ciphernutz IT Services",
-    role: "Associate Software Developer",
-    period: "Jun 2026 – Present",
+    role: "Software Engineer",
+    period: "Dec 2025 – Present",
     location: "Surat, Gujarat",
     current: true,
     points: [
-      "Develop frontends for international client projects with Next.js, React, Butter CMS and Sanity CMS.",
-      "Launched InShape Family Fitness (inshape.com), a fitness club discovery and membership platform adopted across California, driving 100+ new member subscriptions daily with Next.js, Google Maps API, Butter CMS and MongoDB.",
-      "Built the frontend for Improve Job Portal (Norway), including improveperformance.ai, with Sanity-driven icons, images and copy across the site.",
+      "Developing frontend for international client projects using Next.js, React, Butter CMS and Sanity CMS.",
+      "Rebuilt the UI for InShape (inshape.com), a USA-based gym platform, and implemented Butter CMS to make site content manageable and consistent.",
+      "Built the frontend for Improve Job Portal, a Norway-based platform, including its performance site improveperformance.ai, implementing Sanity-driven icons, images and textual content across the site.",
       "Continuing development on the IPTS section of improveperformance.ai.",
     ],
-    stack: ["Next.js", "React", "Butter CMS", "Sanity CMS", "Google Maps API", "MongoDB"],
-  },
-  {
-    company: "Ciphernutz IT Services",
-    role: "Frontend Developer Intern",
-    period: "Dec 2025 – May 2026",
-    location: "Surat, Gujarat",
-    points: [
-      "Built responsive, animated UI components with React, Tailwind CSS and GSAP.",
-      "Promoted to Associate Software Developer in June 2026.",
+    stack: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "GSAP",
+      "Butter CMS",
+      "Sanity CMS",
+      "Google Maps API",
+      "MongoDB",
     ],
-    stack: ["React", "Tailwind CSS", "GSAP"],
+    art: "laptop",
   },
   {
     company: "Vetron IT Services",
-    role: "MERN Stack Developer Intern",
+    role: "MERN Stack Intern",
     period: "Jan 2025 – Apr 2025",
-    location: "Surat, Gujarat",
+    location: "Surat, Gujarat (On-site)",
     points: [
-      "Developed backend REST APIs using Node.js, Express.js and MongoDB.",
-      "Tested and validated endpoints with Postman and Thunder Client.",
+      "Engineered scalable backend APIs using Node.js, Express.js and MongoDB as part of a MERN Stack internship.",
+      "Streamlined API reliability by systematically testing, debugging and validating endpoints with Postman and Thunder Client.",
+      "Collaborated on full-stack fundamentals, strengthening database design and CRUD operation workflows with MongoDB.",
     ],
-    stack: ["Node.js", "Express.js", "MongoDB", "Postman"],
+    stack: ["Node.js", "Express.js", "MongoDB", "Postman", "Thunder Client"],
+    art: "server",
   },
   {
     company: "InfoLabz IT Services",
@@ -90,6 +95,7 @@ export const experience = [
       "Built an API-driven React application and strengthened ES6+ fundamentals.",
     ],
     stack: ["React", "JavaScript", "REST APIs"],
+    art: "sprout",
   },
 ];
 
@@ -251,7 +257,7 @@ export const skills = [
     group: "Frontend",
     items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Framer Motion"],
   },
-  { group: "Languages", items: ["JavaScript", "TypeScript"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "C"] },
   { group: "CMS & Content", items: ["Butter CMS", "Sanity CMS"] },
   { group: "Backend & Data", items: ["Node.js", "Express.js", "MongoDB"] },
   {
