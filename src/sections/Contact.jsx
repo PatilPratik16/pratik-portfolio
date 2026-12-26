@@ -79,7 +79,7 @@ export default function Contact() {
           form_name: values.name.trim(),
           form_email: values.email.trim(),
           to_name: profile.name,
-          message: `[${values.subject}]\n\n${values.message.trim()}`,
+          message: values.message.trim(),
           reply_to: values.email.trim(),
           subject: values.subject,
         },
