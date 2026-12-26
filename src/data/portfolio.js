@@ -36,13 +36,6 @@ export const profile = {
   },
 };
 
-export const stats = [
-  { value: 2, suffix: "", label: "International client platforms" },
-  { value: 2, suffix: "", label: "Countries served (USA, Norway)" },
-  { value: 3, suffix: "", label: "Industry roles since 2024" },
-  { value: 12, suffix: "+", label: "Months at Ciphernutz" },
-];
-
 /**
  * Newest first. The Experience section draws these as numbered stops on a road map, oldest on the left.
  * `art` picks the little drawing at the stop: a key of ART in src/components/experience/StopArt.jsx.
@@ -257,13 +250,9 @@ export const skills = [
     group: "Frontend",
     items: ["Next.js", "React", "Tailwind CSS", "GSAP", "Framer Motion"],
   },
-  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "Java", "C"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript"] },
   { group: "CMS & Content", items: ["Butter CMS", "Sanity CMS"] },
   { group: "Backend & Data", items: ["Node.js", "Express.js", "MongoDB"] },
-  {
-    group: "AI-Assisted Dev",
-    items: ["Claude Code", "Cursor", "Anthropic Claude", "VS Code", "WebStorm"],
-  },
   { group: "Tooling", items: ["Git", "GitHub", "Postman", "Thunder Client"] },
 ];
 

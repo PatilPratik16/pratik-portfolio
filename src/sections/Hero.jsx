@@ -1,13 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { TbArrowDown, TbArrowUpRight, TbDownload, TbMapPin } from "react-icons/tb";
+import { TbArrowDown, TbArrowUpRight, TbCertificate, TbDownload, TbMapPin } from "react-icons/tb";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
-import { profile, stats } from "../data/portfolio";
-import Counter from "../components/ui/Counter";
+import { certifications, profile } from "../data/portfolio";
 import { useCopyEmail } from "../hooks/useCopyEmail";
 import CopyStatusIcon from "../components/ui/CopyStatusIcon";
 
-const STAT_FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint"];
+const CERT_FILLS = ["bg-lime", "bg-pink", "bg-yellow", "bg-mint"];
 
 /** Small hand-drawn arrow used to connect sticky notes to the name box (decorative). */
 function HandArrow({ className = "", d }) {
@@ -29,7 +28,7 @@ export default function Hero() {
       tl.from(".hero-badge", { y: 20, opacity: 0, duration: 0.6 })
         .from(".hero-char", { yPercent: 110, opacity: 0, rotate: 6, stagger: 0.035, duration: 0.9 }, "-=0.2")
         .from(".hero-fade", { y: 24, opacity: 0, stagger: 0.1, duration: 0.8 }, "-=0.5")
-        .from(".hero-stat", { y: 20, opacity: 0, stagger: 0.08, duration: 0.6 }, "-=0.4");
+        .from(".hero-cert", { y: 20, opacity: 0, stagger: 0.08, duration: 0.6 }, "-=0.4");
     }, root);
     return () => ctx.revert();
   }, []);
@@ -38,7 +37,7 @@ export default function Hero() {
     <section
       ref={root}
       id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-paper pb-16 pt-28"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-paper pb-16 pt-28 sm:pb-24"
     >
       <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0 -z-10" />
 
@@ -118,17 +117,22 @@ export default function Hero() {
           </button>
         </div>
 
-        <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
-          {stats.map((s, i) => (
-            <div key={s.label} className={`hero-stat brutal-sm rounded-lg p-4 ${STAT_FILLS[i % STAT_FILLS.length]}`}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-3xl font-black text-ink sm:text-4xl">
-                <Counter value={s.value} suffix={s.suffix} />
-              </dd>
-              <dd className="mt-1 font-mono text-[11px] uppercase leading-snug text-ink">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-14 max-w-3xl">
+          <h2 className="hero-cert sticker bg-paper-2">
+            <TbCertificate aria-hidden="true" className="text-sm" /> Certifications
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {certifications.map((c, i) => (
+              <li
+                key={c.name}
+                className={`hero-cert brutal-sm flex flex-col justify-between gap-4 rounded-lg p-4 ${CERT_FILLS[i % CERT_FILLS.length]}`}
+              >
+                <p className="font-display text-base font-extrabold leading-tight text-ink">{c.name}</p>
+                <p className="font-mono text-[11px] uppercase leading-snug text-ink">{c.issuer}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* Polaroid (xl+, decorative) */}
         <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-10 hidden xl:block">
