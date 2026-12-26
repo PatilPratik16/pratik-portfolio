@@ -99,8 +99,7 @@ export default function Hero() {
           </a>
           <a
             href={profile.resume}
-            target="_blank"
-            rel="noopener noreferrer"
+            download="Pratik Patil.pdf"
             className="press inline-flex items-center gap-2 rounded-lg border-[2.5px] border-ink bg-paper-2 px-6 py-3 font-mono text-sm font-bold uppercase text-ink shadow-brutal"
           >
             <TbDownload /> Resume

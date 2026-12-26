@@ -166,8 +166,7 @@ export default function Contact() {
                 </a>
                 <a
                   href={profile.resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download="Pratik Patil.pdf"
                   className={contactCard}
                 >
                   <span className={`${chipCls} ${CHIP_FILLS[3]}`}>
