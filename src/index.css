@@ -64,6 +64,17 @@
    its animationend is what opens the next card. */
 @keyframes stack-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* The "Showing details" label on the experience road map. The resting shadow is what reduced motion shows. */
+.xp-glow {
+  --glow: color-mix(in oklab, var(--color-lime) 85%, var(--color-yellow));
+  box-shadow: 0 0 10px 2px var(--glow);
+  animation: xp-glow 1.8s ease-in-out infinite;
+}
+@keyframes xp-glow {
+  0%, 100% { box-shadow: 0 0 5px 1px var(--glow); }
+  50% { box-shadow: 0 0 18px 6px var(--glow); }
+}
+
 @layer base {
   html {
     /* No scroll-behavior: smooth here: it would fight Lenis (see lib/smoothScroll.js) */
