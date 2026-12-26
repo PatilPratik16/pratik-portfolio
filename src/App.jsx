@@ -11,12 +11,32 @@ import Home from "./pages/Home";
 import useSmoothScroll from "./hooks/useSmoothScroll";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Inbox = lazy(() => import("./pages/Inbox"));
 
 export default function App() {
+  return (
+    <ToastProvider>
+      <Routes>
+        {/* Private and deliberately not linked from anywhere; it has none of the portfolio's chrome */}
+        <Route
+          path="/inbox"
+          element={
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <Inbox />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<Site />} />
+      </Routes>
+    </ToastProvider>
+  );
+}
+
+function Site() {
   useSmoothScroll();
 
   return (
-    <ToastProvider>
+    <>
       <Starfield />
       <CursorGlow />
       <ScrollProgress />
@@ -39,6 +59,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </ToastProvider>
+    </>
   );
 }
