@@ -70,9 +70,9 @@ const isTyping = (el) =>
 
 /**
  * Navbar theme toggle: a neo-brutalist sticker button with a morphing sun/moon.
- * Press D anywhere (outside form fields) to toggle too.
+ * Press D anywhere (outside form fields) to toggle too. `quiet` is the plain version used in the private inbox.
  */
-export default function ThemeToggle({ className = "" }) {
+export default function ThemeToggle({ className = "", quiet = false }) {
   const { theme, toggle } = useTheme();
   const reduce = useReducedMotion();
   const buttonRef = useRef(null);
@@ -108,20 +108,27 @@ export default function ThemeToggle({ className = "" }) {
         aria-pressed={dark}
         aria-label="Dark theme"
         aria-keyshortcuts="D"
-        className="brutal-sm press grid h-9 w-9 place-items-center rounded-md bg-paper-2 text-ink"
+        title={quiet ? "Switch theme (D)" : undefined}
+        className={
+          quiet
+            ? "grid size-10 place-items-center rounded-xl text-ink-soft hover:bg-ink/5 hover:text-ink"
+            : "brutal-sm press grid h-9 w-9 place-items-center rounded-md bg-paper-2 text-ink"
+        }
       >
         {/* wrapper carries the hover tilt so the motion SVG stays transform-free */}
         <span className="grid place-items-center group-hover:animate-wiggle motion-reduce:group-hover:animate-none">
           <SunMoon dark={dark} reduce={reduce} />
         </span>
       </button>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-1/2 top-full mt-2 hidden whitespace-nowrap rounded-md border-2 border-ink bg-paper-2 px-2 py-0.5 font-hand text-lg leading-tight text-ink opacity-0 shadow-brutal-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 md:block"
-        style={{ marginRight: "-1.125rem" }}
-      >
-        {dark ? "lights on?" : "lights off?"} <span className="font-mono text-[10px] font-bold">[D]</span>
-      </span>
+      {!quiet && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-1/2 top-full mt-2 hidden whitespace-nowrap rounded-md border-2 border-ink bg-paper-2 px-2 py-0.5 font-hand text-lg leading-tight text-ink opacity-0 shadow-brutal-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 md:block"
+          style={{ marginRight: "-1.125rem" }}
+        >
+          {dark ? "lights on?" : "lights off?"} <span className="font-mono text-[10px] font-bold">[D]</span>
+        </span>
+      )}
       <span className="sr-only" aria-live="polite">
         {announce}
       </span>

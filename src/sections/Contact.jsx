@@ -14,20 +14,11 @@ import Reveal from "../components/ui/Reveal";
 import { useToast } from "../components/ui/Toast";
 import { useCopyEmail } from "../hooks/useCopyEmail";
 import CopyStatusIcon from "../components/ui/CopyStatusIcon";
-import { EMAILJS } from "../config/emailjs";
 import { profile } from "../data/portfolio";
+import { cleanContact, LIMITS, SUBJECTS, validateContact } from "../lib/contact";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const COOLDOWN_MS = 60_000;
-const initial = { name: "", email: "", subject: "Job opportunity", message: "", company: "" };
-
-function validate(v) {
-  const e = {};
-  if (v.name.trim().length < 2) e.name = "Please enter your name.";
-  if (!EMAIL_RE.test(v.email.trim())) e.email = "Please enter a valid email.";
-  if (v.message.trim().length < 10) e.message = "A few more words, please (10+ characters).";
-  return e;
-}
+const initial = { name: "", email: "", subject: SUBJECTS[0], message: "", company: "" };
 
 const inputCls =
   "w-full rounded-lg border-[2.5px] bg-field px-4 py-3 text-sm text-ink placeholder:text-muted transition-shadow focus:shadow-brutal-sm focus:outline-none";
@@ -57,7 +48,7 @@ export default function Contact() {
   const onSubmit = async (e) => {
     e.preventDefault();
     if (values.company) return; // honeypot: bots fill hidden fields
-    const errs = validate(values);
+    const errs = validateContact(values);
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
@@ -69,27 +60,24 @@ export default function Contact() {
 
     setStatus("sending");
     try {
-      // Loaded on demand so EmailJS isn't in the initial bundle
-      const { default: emailjs } = await import("@emailjs/browser");
-      await emailjs.send(
-        EMAILJS.serviceId,
-        EMAILJS.templateId,
-        {
-          // keys match the existing EmailJS template
-          form_name: values.name.trim(),
-          form_email: values.email.trim(),
-          to_name: profile.name,
-          message: values.message.trim(),
-          reply_to: values.email.trim(),
-          subject: values.subject,
-        },
-        { publicKey: EMAILJS.publicKey }
-      );
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...cleanContact(values), company: values.company }),
+      });
+      if (res.status === 429) {
+        toast("Too many messages in a short time. Please try again in a few minutes.");
+        setStatus("idle");
+        return;
+      }
+      // A page instead of JSON means the function isn't there, so nothing was sent
+      const result = await res.json();
+      if (!res.ok || !result.ok) throw new Error(result.error);
       localStorage.setItem("contact:last", String(Date.now()));
       setStatus("sent");
       setValues(initial);
     } catch (err) {
-      console.error("EmailJS error:", err);
+      console.error("Contact form error:", err);
       setStatus("error");
     }
   };
@@ -209,6 +197,7 @@ export default function Contact() {
                             <input
                               id="c-name"
                               autoComplete="name"
+                              maxLength={LIMITS.name}
                               value={values.name}
                               onChange={set("name")}
                               placeholder="Jane Doe"
@@ -221,6 +210,7 @@ export default function Contact() {
                               id="c-email"
                               type="email"
                               autoComplete="email"
+                              maxLength={LIMITS.email}
                               value={values.email}
                               onChange={set("email")}
                               placeholder="jane@company.com"
@@ -231,7 +221,7 @@ export default function Contact() {
                         </div>
                         <Field label="What's this about?" id="c-subject">
                           <div className="flex flex-wrap gap-2" role="radiogroup" id="c-subject">
-                            {["Job opportunity", "Freelance project", "Collaboration", "Just saying hi"].map((s) => (
+                            {SUBJECTS.map((s) => (
                               <button
                                 type="button"
                                 key={s}
@@ -251,6 +241,7 @@ export default function Contact() {
                           <textarea
                             id="c-message"
                             rows={5}
+                            maxLength={LIMITS.message}
                             value={values.message}
                             onChange={set("message")}
                             placeholder="Tell me about the role or project…"
