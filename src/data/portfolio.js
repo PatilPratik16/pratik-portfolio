@@ -279,42 +279,6 @@ export const navLinks = [
 ];
 
 /**
- * GitHub activity section. Everything is fetched live from GitHub's public API in the visitor's
- * browser (no token, no server). Set `enabled: false` to remove the section entirely.
- */
-export const github = {
-  enabled: true,
-  username: "PatilPratik16",
-  /** Repos never shown in the repo list or commit feed (e.g. the profile README repo). */
-  excludeRepos: ["PatilPratik16"],
-  /**
-   * Max "Recently pushed" cards. The commits feed decides which repos appear: same repos and order as its tabs.
-   * Keep this equal to `commitSourceRepos` so every tab has a card.
-   */
-  repoCount: 4,
-  /**
-   * Repos to read commits from. Leave empty to use your `commitSourceRepos` most recently pushed repos.
-   * Fill it to always show specific repos, in this order: "repo-name" for yours, "owner/repo" for any
-   * public repo (e.g. an org project you contribute to). Example: ["pratik-portfolio", "DSA-Sher"]
-   */
-  commitRepos: [],
-  commitSourceRepos: 4,
-  /** Commits fetched per repo (shown in that repo's tab), and how many the "All" tab shows. */
-  commitsPerRepo: 5,
-  commitCount: 6,
-  heatmap: {
-    enabled: true,
-    /** The heatmap stays hidden until your last-year total reaches this. A near-empty grid hurts more than it helps. */
-    minContributions: 40,
-  },
-  /**
-   * Data older than this is re-checked in the background (also when the tab regains focus).
-   * Unchanged data costs nothing: GitHub answers with 304, which doesn't count against the 60/hour limit.
-   */
-  refreshMinutes: 3,
-};
-
-/**
  * Intro documentary. Paste a YouTube or Vimeo link, or a path to a self-hosted MP4 in /public (e.g. "/video/intro.mp4").
  * The section only renders when `url` is a valid video link; leave it empty (or set `enabled: false`) to hide it completely.
  * YouTube: the video can be Public or Unlisted, but "Allow embedding" must be ON in YouTube Studio.

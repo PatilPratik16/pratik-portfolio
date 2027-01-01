@@ -103,8 +103,8 @@ function glideToElement(el, center, corrections = 2) {
 }
 
 /**
- * Content above the target can still change height just after arrival (the GitHub section, when its data comes
- * in). Keeps the target where it landed for a moment, until the visitor does anything.
+ * Content above the target can still change height just after arrival (e.g. late-loading images or fonts).
+ * Keeps the target where it landed for a moment, until the visitor does anything.
  */
 function holdInPlace(el, ms = 4000) {
   const top = el.getBoundingClientRect().top;

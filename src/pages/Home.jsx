@@ -8,7 +8,6 @@ import Experience from "../sections/Experience";
 import Work from "../sections/Work";
 import Skills from "../sections/Skills";
 import Education from "../sections/Education";
-import GitHubActivity from "../sections/GitHubActivity";
 import Contact from "../sections/Contact";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { ScrollTrigger } from "../lib/gsap";
@@ -53,7 +52,6 @@ export default function Home() {
       <Work />
       <Skills />
       <Education />
-      <GitHubActivity />
       <Contact />
     </>
   );
